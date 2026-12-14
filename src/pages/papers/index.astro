@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+
+const papers = (await getCollection('papers')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const categories = ['All', ...new Set(papers.map((p) => p.data.category))];
+
+const years = [...new Set(papers.map((p) => p.data.year))].sort((a, b) => b - a);
+const papersByYear = years.map((year) => ({
+  year,
+  items: papers.filter((p) => p.data.year === year),
+}));
+---
+
+<BaseLayout
+  title="Papers"
+  description="Publications, preprints, and dedicated paper homepages with abstracts, results, and BibTeX."
+>
+  <header class="page-header">
+    <h1>Papers</h1>
+    <p class="page-description">
+      Research publications and preprints. Click any paper title or <em>Paper Page</em> to view its
+      dedicated homepage, key results, and BibTeX citation.
+    </p>
+  </header>
+
+  {categories.length > 2 && (
+    <div class="filter-bar" role="group" aria-label="Filter papers by category">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          class:list={['filter-btn', { active: idx === 0 }]}
+          data-filter={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div id="papers-container">
+    {papersByYear.map(({ year, items }) => (
+      <section class="year-group" data-year-group={year}>
+        <h2 class="year-heading">{year}</h2>
+        <div class="paper-list">
+          {items.map((paper) => (
+            <PaperCard paper={paper} />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const groups = document.querySelectorAll('[data-year-group]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        groups.forEach((group) => {
+          const cards = group.querySelectorAll('[data-category]');
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const match = selected === 'All' || card.getAttribute('data-category') === selected;
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount += 1;
+          });
+          group.style.display = visibleCount > 0 ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PaperCard from '../components/PaperCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../data/site';
+import { formatDate } from '../utils/format';
+
+const allPapers = (await getCollection('papers')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const featuredPapers = allPapers.filter((p) => p.data.featured);
+const displayPapers = featuredPapers.length > 0 ? featuredPapers : allPapers.slice(0, 3);
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
+const displayProjects = featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 2);
+
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Profile Hero -->
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <h1>{SITE.author}</h1>
+      <p class="hero-subtitle">{SITE.tagline}</p>
+      <p class="hero-affiliation">{SITE.affiliation} · {SITE.location}</p>
+
+      <div class="hero-bio">
+        {SITE.bio.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="interests-list" aria-label="Research interests">
+        {SITE.interests.map((interest) => (
+          <span class="tag">{interest}</span>
+        ))}
+      </div>
+
+      <div class="hero-links" aria-label="External links">
+        {SITE.socials.map((item) => {
+          const isExternal = item.href.startsWith('http');
+          return (
+            <a
+              class="chip-link"
+              href={item.href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+            >
+              <Icon name={item.icon} size={15} />
+              <span>{item.label}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="hero-avatar-wrap">
+      <img
+        src={SITE.avatar}
+        alt={`${SITE.author} portrait`}
+        class="hero-avatar"
+        width="156"
+        height="156"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" aria-labelledby="news-heading">
+    <div class="section-header">
+      <h2 id="news-heading">News</h2>
+    </div>
+    <ul class="news-list">
+      {SITE.news.map((item) => (
+        <li class="news-item">
+          <span class="news-date">{item.date}</span>
+          <span>
+            {item.content}
+            {item.link && (
+              <a class="news-inline-link" href={item.link.href}>
+                {item.link.label} &rarr;
+              </a>
+            )}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Selected Papers -->
+  <section class="section" aria-labelledby="papers-heading">
+    <div class="section-header">
+      <h2 id="papers-heading">Selected Papers</h2>
+      <a class="section-more" href="/papers">All papers &rarr;</a>
+    </div>
+    <div class="paper-list">
+      {displayPapers.map((paper) => (
+        <PaperCard paper={paper} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="section-header">
+      <h2 id="projects-heading">Projects &amp; Docs</h2>
+      <a class="section-more" href="/projects">All projects &rarr;</a>
+    </div>
+    <div class="project-grid">
+      {displayProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="section" aria-labelledby="blog-heading">
+    <div class="section-header">
+      <h2 id="blog-heading">Recent Notes &amp; Blog</h2>
+      <a class="section-more" href="/blog">All posts &rarr;</a>
+    </div>
+    <div class="post-list">
+      {latestPosts.map((post) => (
+        <article class="post-row">
+          <time class="post-date" datetime={post.data.date.toISOString()}>
+            {formatDate(post.data.date)}
+          </time>
+          <div>
+            <a class="post-title" href={`/blog/${post.id}`}>{post.data.title}</a>
+            <p class="post-excerpt">{post.data.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Education & Service -->
+  <section class="section" aria-labelledby="background-heading">
+    <div class="section-header">
+      <h2 id="background-heading">Education &amp; Service</h2>
+    </div>
+    <div class="timeline">
+      {SITE.education.map((edu) => (
+        <div class="timeline-item">
+          <span class="timeline-period">{edu.period}</span>
+          <div>
+            <div class="timeline-title">{edu.title}</div>
+            <div class="timeline-org">{edu.organization}</div>
+            {edu.detail && <div class="timeline-detail">{edu.detail}</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+    {SITE.service.length > 0 && (
+      <div style="margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px dashed var(--border);">
+        <ul class="news-list" style="gap: 0.45rem;">
+          {SITE.service.map((item) => (
+            <li style="font-size: 0.9rem; color: var(--text-muted);">{item}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,29 +1,23 @@
 {
-  "name": "ziyu_blog",
+  "name": "ziyulab.github.io",
+  "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "docs:dev": "vuepress-vite dev blog",
-    "docs:build": "vuepress-vite build blog",
-    "docs:clean-dev": "vuepress-vite dev blog --clean-cache",
-    "docs:update-package": "pnpm dlx vp-update"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.7.0",
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.20",
-    "@vuepress/theme-default": "2.0.0-rc.90",
-    "sass-embedded": "^1.86.0",
-    "vue": "^3.5.13",
-    "vuepress": "2.0.0-rc.20",
-    "vuepress-theme-hope": "2.0.0-rc.78"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
+    "@astrojs/check": "latest",
+    "typescript": "^5.8.0"
   }
 }

@@ -1,0 +1,37 @@
+---
+interface Props {
+  bibtex: string;
+}
+
+const { bibtex } = Astro.props;
+const trimmed = bibtex.trim();
+---
+
+<section class="bibtex-box" aria-label="BibTeX Citation">
+  <div class="bibtex-header">
+    <span>BibTeX</span>
+    <button type="button" class="btn-pill" id="copy-bibtex-btn" data-bibtex={trimmed}>
+      Copy
+    </button>
+  </div>
+  <pre class="bibtex-pre"><code>{trimmed}</code></pre>
+</section>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('copy-bibtex-btn');
+    btn?.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-bibtex') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = prev || 'Copy';
+        }, 1600);
+      } catch {
+        btn.textContent = 'Failed';
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const statuses = ['All', ...new Set(projects.map((p) => p.data.status))];
+---
+
+<BaseLayout
+  title="Projects"
+  description="Open-source research codebases, tools, and technical documentation."
+>
+  <header class="page-header">
+    <h1>Projects &amp; Docs</h1>
+    <p class="page-description">
+      Open-source software, research libraries, and companion documentation. Select any project to
+      read installation steps, API notes, and usage examples.
+    </p>
+  </header>
+
+  {statuses.length > 2 && (
+    <div class="filter-bar" role="group" aria-label="Filter projects by status">
+      {statuses.map((status, idx) => (
+        <button
+          type="button"
+          class:list={['filter-btn', { active: idx === 0 }]}
+          data-filter={status}
+        >
+          {status}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="project-grid" id="projects-grid">
+    {projects.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projects-grid [data-status]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          const match = selected === 'All' || card.getAttribute('data-status') === selected;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

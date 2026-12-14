@@ -1,0 +1,114 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/' || currentPath === '';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="/">{SITE.title}</a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {SITE.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light/dark theme"
+      >
+        <span class="theme-icon-sun" style="display:none;">
+          <Icon name="sun" size={17} />
+        </span>
+        <span class="theme-icon-moon" style="display:none;">
+          <Icon name="moon" size={17} />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn mobile-menu-btn"
+        id="mobile-menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-icon-open">
+          <Icon name="menu" size={18} />
+        </span>
+        <span class="menu-icon-close" style="display:none;">
+          <Icon name="close" size={18} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation">
+    <div class="container nav-mobile-inner">
+      {SITE.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script>

@@ -1,0 +1,19 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      &copy; {year} {SITE.author}. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.
+    </div>
+    <div class="footer-links">
+      <a href="/papers">Papers</a>
+      <a href="/projects">Projects</a>
+      <a href="/blog">Blog</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>

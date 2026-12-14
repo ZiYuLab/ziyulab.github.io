@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BibtexBlock from '../../components/BibtexBlock.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('papers');
+  return papers.map((paper) => ({
+    params: { slug: paper.id },
+    props: { paper },
+  }));
+}
+
+const { paper } = Astro.props;
+const { Content } = await render(paper);
+const { title, authors, venue, award, abstract, tags, links, bibtex } = paper.data;
+---
+
+<BaseLayout title={title} description={paper.data.tldr}>
+  <a class="back-link" href="/papers">&larr; Back to Papers</a>
+
+  <article>
+    <header class="article-header">
+      <div class="paper-meta-top">
+        <span class="paper-venue">{venue}</span>
+        {award && <span class="paper-award">{award}</span>}
+      </div>
+
+      <h1>{title}</h1>
+
+      <div class="paper-authors" style="margin-top: 0.75rem; font-size: 0.98rem;">
+        {authors.map((author, idx) => (
+          <>
+            {author.toLowerCase() === SITE.author.toLowerCase() ? (
+              <strong>{author}</strong>
+            ) : (
+              author
+            )}
+            {idx < authors.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </div>
+
+      <div class="paper-actions" style="margin-top: 1.15rem;">
+        {links.pdf && (
+          <a class="btn-pill btn-pill-primary" href={links.pdf} target="_blank" rel="noopener noreferrer">
+            PDF
+          </a>
+        )}
+        {links.arxiv && (
+          <a class="btn-pill" href={links.arxiv} target="_blank" rel="noopener noreferrer">
+            arXiv
+          </a>
+        )}
+        {links.code && (
+          <a class="btn-pill" href={links.code} target="_blank" rel="noopener noreferrer">
+            Code
+          </a>
+        )}
+        {links.slides && (
+          <a class="btn-pill" href={links.slides} target="_blank" rel="noopener noreferrer">
+            Slides
+          </a>
+        )}
+        {links.video && (
+          <a class="btn-pill" href={links.video} target="_blank" rel="noopener noreferrer">
+            Video
+          </a>
+        )}
+      </div>
+
+      {tags.length > 0 && (
+        <div class="tag-row" style="margin-top: 1rem;">
+          {tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <section class="abstract-box" aria-labelledby="abstract-heading">
+      <div id="abstract-heading" class="abstract-label">Abstract</div>
+      <p style="font-size: 0.96rem; line-height: 1.72; color: var(--text);">{abstract}</p>
+    </section>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {bibtex && <BibtexBlock bibtex={bibtex} />}
+  </article>
+</BaseLayout>

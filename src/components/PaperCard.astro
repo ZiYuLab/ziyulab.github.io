@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SITE } from '../data/site';
+
+interface Props {
+  paper: CollectionEntry<'papers'>;
+}
+
+const { paper } = Astro.props;
+const { title, authors, venue, award, tldr, links, category } = paper.data;
+const paperHref = `/papers/${paper.id}`;
+---
+
+<article class="paper-card" data-category={category}>
+  <div class="paper-meta-top">
+    <span class="paper-venue">{venue}</span>
+    {award && <span class="paper-award">{award}</span>}
+  </div>
+
+  <h3 class="paper-title">
+    <a href={paperHref}>{title}</a>
+  </h3>
+
+  <div class="paper-authors">
+    {authors.map((author, idx) => (
+      <>
+        {author.toLowerCase() === SITE.author.toLowerCase() ? (
+          <strong>{author}</strong>
+        ) : (
+          author
+        )}
+        {idx < authors.length - 1 ? ', ' : ''}
+      </>
+    ))}
+  </div>
+
+  <p class="paper-tldr">{tldr}</p>
+
+  <div class="paper-actions">
+    <a class="btn-pill btn-pill-primary" href={paperHref}>Paper Page</a>
+    {links.pdf && (
+      <a class="btn-pill" href={links.pdf} target="_blank" rel="noopener noreferrer">PDF</a>
+    )}
+    {links.arxiv && (
+      <a class="btn-pill" href={links.arxiv} target="_blank" rel="noopener noreferrer">arXiv</a>
+    )}
+    {links.code && (
+      <a class="btn-pill" href={links.code} target="_blank" rel="noopener noreferrer">Code</a>
+    )}
+    {links.slides && (
+      <a class="btn-pill" href={links.slides} target="_blank" rel="noopener noreferrer">Slides</a>
+    )}
+    {links.video && (
+      <a class="btn-pill" href={links.video} target="_blank" rel="noopener noreferrer">Video</a>
+    )}
+  </div>
+</article>
