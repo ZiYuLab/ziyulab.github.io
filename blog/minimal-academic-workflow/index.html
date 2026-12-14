@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.1"><title>极简学术工作流：论文阅读、实验记录与主页维护 · Ziyu Lab</title><meta name="description" content="如何用纯文本 Markdown 与 Git 串联日常论文精读、代码文档整理和个人学术主页更新。"><link rel="canonical" href="https://ziyulab.github.io/blog/minimal-academic-workflow/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Ziyu Lab RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="极简学术工作流：论文阅读、实验记录与主页维护 · Ziyu Lab"><meta property="og:description" content="如何用纯文本 Markdown 与 Git 串联日常论文精读、代码文档整理和个人学术主页更新。"><meta property="og:url" content="https://ziyulab.github.io/blog/minimal-academic-workflow/"><!-- Optional editorial fonts; falls back seamlessly to local system fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.D732MPOM.css"></head><body><header class="site-header"><div class="container header-inner"><a class="site-brand" href="/">Ziyu Lab</a><nav class="nav-desktop" aria-label="Primary"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link active" aria-current="page">Blog</a></nav><div class="header-actions"><button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"><span class="theme-icon-sun" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><span class="theme-icon-moon" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></button><button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></span><span class="menu-icon-close" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></div><nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation"><div class="container nav-mobile-inner"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link active" aria-current="page">Blog</a></div></nav></header><script>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script><main class="main-content"><div class="container"><a class="back-link" href="/blog">&larr; Back to Blog</a><article><header class="article-header"><h1>极简学术工作流：论文阅读、实验记录与主页维护</h1><div class="article-meta"><time datetime="2026-02-09T00:00:00.000Z">2026-02-09</time><span>Notes</span><span>1 min read</span></div><div class="tag-row" style="margin-top: 0.9rem;"><span class="tag">工作流</span><span class="tag">学术写作</span><span class="tag">Markdown</span></div></header><div class="prose"><p>在读研和做研究的过程中，最容易消耗精力的往往不是算法本身，而是散落在各处的资料：PDF 批注、临时实验脚本、草稿笔记、以及久未更新的个人主页。</p>
+<p>这套极简工作流的核心原则只有一条：<strong>让所有内容保持纯文本（Markdown + YAML），并与代码仓库共用同一套版本控制方式。</strong></p>
+<h2 id="1-论文卡片三段式笔记">1. 论文卡片三段式笔记</h2>
+<p>每读完一篇值得精读的论文，不需要抄写全文，只需在笔记里回答三个问题：</p>
+<ol>
+<li><strong>核心瓶颈是什么？</strong>（一句话说明现有方法在什么假设下失效）</li>
+<li><strong>关键洞察与方法？</strong>（用一个简图或 3 条要点概括）</li>
+<li><strong>对我当前课题的启发？</strong>（能否复用其评测集、基线或数学技巧）</li>
+</ol>
+<h2 id="2-项目文档即研究日志">2. 项目文档即研究日志</h2>
+<p>把项目的使用说明、超参数约定和常见踩坑直接写成 Markdown 文档（例如放在本主页的 <code>Projects</code> 分区中）。相比临时写在聊天记录里，公开可读的文档会倒逼自己把接口和复现步骤整理清楚。</p>
+<h2 id="3-静态站点自动发布">3. 静态站点自动发布</h2>
+<p>使用 Astro 配合 GitHub Actions，每次新增一篇文章、一个项目文档或一篇论文主页，只需新增一个 <code>.md</code> 文件并 <code>git push</code> 到 <code>main</code> 分支，GitHub Pages 就会自动完成构建与部署，几乎零维护成本。</p>
+</div></article></div></main><footer class="site-footer"><div class="container footer-inner"><div>&copy; 2026 Ziyu. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.</div><div class="footer-links"><a href="/papers">Papers</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/rss.xml">RSS</a></div></div></footer></body></html>

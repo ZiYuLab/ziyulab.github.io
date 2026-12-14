@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.1"><title>SparseKV Kernels · Ziyu Lab</title><meta name="description" content="Fused Triton kernels for entropy-guided KV-cache compression in PyTorch."><link rel="canonical" href="https://ziyulab.github.io/projects/sparsekv-kernels/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Ziyu Lab RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="SparseKV Kernels · Ziyu Lab"><meta property="og:description" content="Fused Triton kernels for entropy-guided KV-cache compression in PyTorch."><meta property="og:url" content="https://ziyulab.github.io/projects/sparsekv-kernels/"><!-- Optional editorial fonts; falls back seamlessly to local system fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.D732MPOM.css"></head><body><header class="site-header"><div class="container header-inner"><a class="site-brand" href="/">Ziyu Lab</a><nav class="nav-desktop" aria-label="Primary"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link active" aria-current="page">Projects</a><a href="/blog" class="nav-link">Blog</a></nav><div class="header-actions"><button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"><span class="theme-icon-sun" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><span class="theme-icon-moon" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></button><button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></span><span class="menu-icon-close" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></div><nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation"><div class="container nav-mobile-inner"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link active" aria-current="page">Projects</a><a href="/blog" class="nav-link">Blog</a></div></nav></header><script>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script><main class="main-content"><div class="container"><a class="back-link" href="/projects">&larr; Back to Projects</a><article><header class="article-header"><div class="paper-meta-top"><span class="paper-venue">Active</span><span class="paper-award">Python / Triton</span></div><h1>SparseKV Kernels</h1><p class="page-description" style="margin-top: 0.65rem;">Fused Triton kernels for entropy-guided KV-cache compression in PyTorch.</p><div class="paper-actions" style="margin-top: 1.1rem;"><a class="btn-pill btn-pill-primary" href="https://github.com/ziyulab/sparsekv" target="_blank" rel="noopener noreferrer">GitHub Repo</a><a class="btn-pill" href="/papers/sparsekv-2026">Related Paper &rarr;</a></div><div class="tag-row" style="margin-top: 1rem;"><span class="tag">Triton</span><span class="tag">CUDA</span><span class="tag">Attention</span></div></header><div class="prose"><h2 id="overview">Overview</h2>
+<p>Reference implementation and fused GPU kernels for <strong>SparseKV</strong> (NeurIPS 2026). Designed to drop cleanly into Hugging Face <code>transformers</code> attention layers with minimal glue code.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Python 3.10+</li>
+<li>PyTorch 2.4+</li>
+<li>Triton 3.0+</li>
+<li>CUDA 12.1+ (Ampere / Hopper recommended)</li>
+</ul>
+<h2 id="usage">Usage</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> torch</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> sparsekv </span><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> patch_attention, SparseKVConfig</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">config </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> SparseKVConfig(</span><span style="color:#E36209;--shiki-dark:#FFAB70">budget_ratio</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0.25</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">residual_rank</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">8</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">model </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> patch_attention(model, config)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">with</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> torch.inference_mode():</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    output </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> model.generate(</span><span style="color:#D73A49;--shiki-dark:#F97583">**</span><span style="color:#24292E;--shiki-dark:#E1E4E8">inputs, </span><span style="color:#E36209;--shiki-dark:#FFAB70">max_new_tokens</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF">512</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre>
+<h2 id="documentation-notes">Documentation Notes</h2>
+<ul>
+<li><code>budget_ratio</code>: Fraction of historical KV entries kept per layer on average.</li>
+<li><code>residual_rank</code>: Rank of the low-rank anchor vectors that summarize evicted tokens.</li>
+<li><code>min_sink_tokens</code>: Number of initial attention-sink tokens always retained verbatim (default: <code>16</code>).</li>
+</ul>
+</div></article></div></main><footer class="site-footer"><div class="container footer-inner"><div>&copy; 2026 Ziyu. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.</div><div class="footer-links"><a href="/papers">Papers</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/rss.xml">RSS</a></div></div></footer></body></html>

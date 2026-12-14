@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.1"><title>TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers · Ziyu Lab</title><meta name="description" content="Incorporating discrete differential invariants into gradient regularization stabilizes long-horizon rollouts in neural surrogate PDE solvers."><link rel="canonical" href="https://ziyulab.github.io/papers/topograd-2026/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Ziyu Lab RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers · Ziyu Lab"><meta property="og:description" content="Incorporating discrete differential invariants into gradient regularization stabilizes long-horizon rollouts in neural surrogate PDE solvers."><meta property="og:url" content="https://ziyulab.github.io/papers/topograd-2026/"><!-- Optional editorial fonts; falls back seamlessly to local system fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.D732MPOM.css"></head><body><header class="site-header"><div class="container header-inner"><a class="site-brand" href="/">Ziyu Lab</a><nav class="nav-desktop" aria-label="Primary"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link active" aria-current="page">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link">Blog</a></nav><div class="header-actions"><button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"><span class="theme-icon-sun" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><span class="theme-icon-moon" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></button><button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></span><span class="menu-icon-close" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></div><nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation"><div class="container nav-mobile-inner"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link active" aria-current="page">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link">Blog</a></div></nav></header><script>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script><main class="main-content"><div class="container"><a class="back-link" href="/papers">&larr; Back to Papers</a><article><header class="article-header"><div class="paper-meta-top"><span class="paper-venue">ICLR 2026</span></div><h1>TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers</h1><div class="paper-authors" style="margin-top: 0.75rem; font-size: 0.98rem;">Ming Xu, <strong>Ziyu</strong>, Hao Liu</div><div class="paper-actions" style="margin-top: 1.15rem;"><a class="btn-pill btn-pill-primary" href="https://arxiv.org/pdf/0000.00002" target="_blank" rel="noopener noreferrer">PDF</a><a class="btn-pill" href="https://arxiv.org/abs/0000.00002" target="_blank" rel="noopener noreferrer">arXiv</a><a class="btn-pill" href="https://github.com/ziyulab/topograd" target="_blank" rel="noopener noreferrer">Code</a></div><div class="tag-row" style="margin-top: 1rem;"><span class="tag">Scientific ML</span><span class="tag">Neural Operators</span><span class="tag">PDE</span></div></header><section class="abstract-box" aria-labelledby="abstract-heading"><div id="abstract-heading" class="abstract-label">Abstract</div><p style="font-size: 0.96rem; line-height: 1.72; color: var(--text);">Neural operators accelerate partial differential equation (PDE) simulation by orders of magnitude, yet suffer from spectral drift during long autoregressive rollouts. We introduce TopoGrad, a geometry-aware regularizer that penalizes local curl and divergence inconsistencies over unstructured meshes. Evaluated on Navier-Stokes and shallow-water benchmarks, TopoGrad reduces 50-step rollout error by 38% while adding less than 6% training overhead.</p></section><div class="prose"><h2 id="overview">Overview</h2>
+<p>Autoregressive neural surrogates often match one-step targets accurately while accumulating high-frequency drift over extended horizons. TopoGrad introduces an inexpensive mesh-local operator constraint that respects underlying conservation geometry.</p>
+<h2 id="highlights">Highlights</h2>
+<ul>
+<li><strong>Mesh-Agnostic Formulation:</strong> Operates directly on k-NN graphs or finite-element meshes without requiring regular Cartesian grids.</li>
+<li><strong>Low Overhead:</strong> Adds under 6% wall-clock cost per training epoch and zero inference latency.</li>
+<li><strong>Strong Generalization:</strong> Improves zero-shot resolution transfer across 2x and 4x finer spatial discretizations.</li>
+</ul>
+</div><section class="bibtex-box" aria-label="BibTeX Citation"><div class="bibtex-header"><span>BibTeX</span><button type="button" class="btn-pill" id="copy-bibtex-btn" data-bibtex="@inproceedings{xu2026topograd,
+  title     = {TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers},
+  author    = {Xu, Ming and Ziyu and Liu, Hao},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026}
+}">Copy</button></div><pre class="bibtex-pre"><code>@inproceedings{xu2026topograd,
+  title     = {TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers},
+  author    = {Xu, Ming and Ziyu and Liu, Hao},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026}
+}</code></pre></section><script>
+  (() => {
+    const btn = document.getElementById('copy-bibtex-btn');
+    btn?.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-bibtex') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = prev || 'Copy';
+        }, 1600);
+      } catch {
+        btn.textContent = 'Failed';
+      }
+    });
+  })();
+</script></article></div></main><footer class="site-footer"><div class="container footer-inner"><div>&copy; 2026 Ziyu. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.</div><div class="footer-links"><a href="/papers">Papers</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/rss.xml">RSS</a></div></div></footer></body></html>

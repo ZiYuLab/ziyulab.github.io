@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.1"><title>PaperNotes CLI · Ziyu Lab</title><meta name="description" content="Plain-text BibTeX and Markdown literature manager built for Git workflows."><link rel="canonical" href="https://ziyulab.github.io/projects/paper-notes-cli/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Ziyu Lab RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="PaperNotes CLI · Ziyu Lab"><meta property="og:description" content="Plain-text BibTeX and Markdown literature manager built for Git workflows."><meta property="og:url" content="https://ziyulab.github.io/projects/paper-notes-cli/"><!-- Optional editorial fonts; falls back seamlessly to local system fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.D732MPOM.css"></head><body><header class="site-header"><div class="container header-inner"><a class="site-brand" href="/">Ziyu Lab</a><nav class="nav-desktop" aria-label="Primary"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link active" aria-current="page">Projects</a><a href="/blog" class="nav-link">Blog</a></nav><div class="header-actions"><button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"><span class="theme-icon-sun" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><span class="theme-icon-moon" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></button><button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></span><span class="menu-icon-close" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></div><nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation"><div class="container nav-mobile-inner"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link">Papers</a><a href="/projects" class="nav-link active" aria-current="page">Projects</a><a href="/blog" class="nav-link">Blog</a></div></nav></header><script>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script><main class="main-content"><div class="container"><a class="back-link" href="/projects">&larr; Back to Projects</a><article><header class="article-header"><div class="paper-meta-top"><span class="paper-venue">Maintained</span><span class="paper-award">TypeScript</span></div><h1>PaperNotes CLI</h1><p class="page-description" style="margin-top: 0.65rem;">Plain-text BibTeX and Markdown literature manager built for Git workflows.</p><div class="paper-actions" style="margin-top: 1.1rem;"><a class="btn-pill btn-pill-primary" href="https://github.com/ziyulab/papernotes-cli" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div><div class="tag-row" style="margin-top: 1rem;"><span class="tag">BibTeX</span><span class="tag">Markdown</span><span class="tag">Productivity</span></div></header><div class="prose"><h2 id="overview">Overview</h2>
+<p><strong>PaperNotes CLI</strong> fetches metadata from arXiv or Crossref, creates a structured Markdown reading note, and keeps a normalized <code>references.bib</code> file in sync inside your Git repository.</p>
+<h2 id="commands">Commands</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># Import a paper from arXiv ID</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pnotes</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2401.00001</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># Search local notes by tag or venue</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pnotes</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> search</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --tag</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "kv-cache"</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --venue</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> NeurIPS</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># Verify all BibTeX keys have valid citations</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pnotes</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> check</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ./references.bib</span></span></code></pre>
+<h2 id="design-principles">Design Principles</h2>
+<ol>
+<li><strong>Plain text first:</strong> Every note is standard Markdown with YAML frontmatter.</li>
+<li><strong>No proprietary database:</strong> Works directly with ripgrep, Git, and any editor.</li>
+<li><strong>Predictable citekeys:</strong> Generates deterministic <code>&lt;firstauthor&gt;&lt;year&gt;&lt;keyword&gt;</code> keys.</li>
+</ol>
+</div></article></div></main><footer class="site-footer"><div class="container footer-inner"><div>&copy; 2026 Ziyu. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.</div><div class="footer-links"><a href="/papers">Papers</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/rss.xml">RSS</a></div></div></footer></body></html>

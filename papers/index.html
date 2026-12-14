@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v7.5.1"><title>Papers · Ziyu Lab</title><meta name="description" content="Publications, preprints, and dedicated paper homepages with abstracts, results, and BibTeX."><link rel="canonical" href="https://ziyulab.github.io/papers/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Ziyu Lab RSS" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="Papers · Ziyu Lab"><meta property="og:description" content="Publications, preprints, and dedicated paper homepages with abstracts, results, and BibTeX."><meta property="og:url" content="https://ziyulab.github.io/papers/"><!-- Optional editorial fonts; falls back seamlessly to local system fonts --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.D732MPOM.css"></head><body><header class="site-header"><div class="container header-inner"><a class="site-brand" href="/">Ziyu Lab</a><nav class="nav-desktop" aria-label="Primary"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link active" aria-current="page">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link">Blog</a></nav><div class="header-actions"><button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme"><span class="theme-icon-sun" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></span><span class="theme-icon-moon" style="display:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span></button><button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-icon-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></span><span class="menu-icon-close" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></span></button></div></div><nav id="mobile-nav" class="nav-mobile" aria-label="Mobile Navigation"><div class="container nav-mobile-inner"><a href="/" class="nav-link">Home</a><a href="/papers" class="nav-link active" aria-current="page">Papers</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link">Blog</a></div></nav></header><script>
+  (() => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = toggleBtn?.querySelector('.theme-icon-sun');
+    const moonIcon = toggleBtn?.querySelector('.theme-icon-moon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (sunIcon) sunIcon.style.display = isDark ? 'inline-flex' : 'none';
+      if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'inline-flex';
+    }
+
+    syncThemeIcon();
+
+    toggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      syncThemeIcon();
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const openIcon = menuBtn?.querySelector('.menu-icon-open');
+    const closeIcon = menuBtn?.querySelector('.menu-icon-close');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = mobileNav?.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      if (openIcon) openIcon.style.display = isOpen ? 'none' : 'inline-flex';
+      if (closeIcon) closeIcon.style.display = isOpen ? 'inline-flex' : 'none';
+    });
+  })();
+</script><main class="main-content"><div class="container"><header class="page-header"><h1>Papers</h1><p class="page-description">Research publications and preprints. Click any paper title or <em>Paper Page</em> to view its dedicated homepage, key results, and BibTeX citation.</p></header><div class="filter-bar" role="group" aria-label="Filter papers by category"><button type="button" class="filter-btn active" data-filter="All">All</button><button type="button" class="filter-btn" data-filter="Conference">Conference</button><button type="button" class="filter-btn" data-filter="Preprint">Preprint</button></div><div id="papers-container"><section class="year-group" data-year-group="2026"><h2 class="year-heading">2026</h2><div class="paper-list"><article class="paper-card" data-category="Conference"><div class="paper-meta-top"><span class="paper-venue">NeurIPS 2026</span><span class="paper-award">Spotlight</span></div><h3 class="paper-title"><a href="/papers/sparsekv-2026">SparseKV: Adaptive Memory Compression for Long-Context Inference</a></h3><div class="paper-authors"><strong>Ziyu</strong>, Lin Chen, Wei Zhang</div><p class="paper-tldr">A lightweight, training-free KV-cache compression framework that preserves retrieval accuracy at 128K context while reducing memory footprint by 4.2x.</p><div class="paper-actions"><a class="btn-pill btn-pill-primary" href="/papers/sparsekv-2026">Paper Page</a><a class="btn-pill" href="https://arxiv.org/pdf/0000.00001" target="_blank" rel="noopener noreferrer">PDF</a><a class="btn-pill" href="https://arxiv.org/abs/0000.00001" target="_blank" rel="noopener noreferrer">arXiv</a><a class="btn-pill" href="https://github.com/ziyulab/sparsekv" target="_blank" rel="noopener noreferrer">Code</a><a class="btn-pill" href="https://ziyulab.github.io" target="_blank" rel="noopener noreferrer">Slides</a></div></article><article class="paper-card" data-category="Conference"><div class="paper-meta-top"><span class="paper-venue">ICLR 2026</span></div><h3 class="paper-title"><a href="/papers/topograd-2026">TopoGrad: Geometry-Aware Regularization for Neural PDE Solvers</a></h3><div class="paper-authors">Ming Xu, <strong>Ziyu</strong>, Hao Liu</div><p class="paper-tldr">Incorporating discrete differential invariants into gradient regularization stabilizes long-horizon rollouts in neural surrogate PDE solvers.</p><div class="paper-actions"><a class="btn-pill btn-pill-primary" href="/papers/topograd-2026">Paper Page</a><a class="btn-pill" href="https://arxiv.org/pdf/0000.00002" target="_blank" rel="noopener noreferrer">PDF</a><a class="btn-pill" href="https://arxiv.org/abs/0000.00002" target="_blank" rel="noopener noreferrer">arXiv</a><a class="btn-pill" href="https://github.com/ziyulab/topograd" target="_blank" rel="noopener noreferrer">Code</a></div></article></div></section><section class="year-group" data-year-group="2025"><h2 class="year-heading">2025</h2><div class="paper-list"><article class="paper-card" data-category="Preprint"><div class="paper-meta-top"><span class="paper-venue">arXiv Preprint</span></div><h3 class="paper-title"><a href="/papers/microbench-2025">MicroBench: Diagnosing Bottlenecks in Structured Reasoning Agents</a></h3><div class="paper-authors"><strong>Ziyu</strong>, Yue Wang</div><p class="paper-tldr">A controlled diagnostic suite separating planning, tool-selection, and verification errors in multi-step reasoning pipelines.</p><div class="paper-actions"><a class="btn-pill btn-pill-primary" href="/papers/microbench-2025">Paper Page</a><a class="btn-pill" href="https://arxiv.org/abs/0000.00003" target="_blank" rel="noopener noreferrer">arXiv</a><a class="btn-pill" href="https://github.com/ziyulab/microbench" target="_blank" rel="noopener noreferrer">Code</a></div></article></div></section></div></div></main><footer class="site-footer"><div class="container footer-inner"><div>&copy; 2026 Ziyu. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>.</div><div class="footer-links"><a href="/papers">Papers</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/rss.xml">RSS</a></div></div></footer></body></html><script>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const groups = document.querySelectorAll('[data-year-group]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        groups.forEach((group) => {
+          const cards = group.querySelectorAll('[data-category]');
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const match = selected === 'All' || card.getAttribute('data-category') === selected;
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount += 1;
+          });
+          group.style.display = visibleCount > 0 ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
